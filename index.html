@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="TecnoGb — Soporte técnico de PC profesional en Grand Bourg, Buenos Aires. Formateo, reparación, virus, hardware. Presupuesto claro antes de empezar.">
+<meta name="keywords" content="técnico pc grand bourg, formatear computadora, reparación notebook, soporte técnico a domicilio, eliminación de virus">
+<title>TecnoGb | Soporte Técnico PC — Grand Bourg, Buenos Aires</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --azul: #2563EB;
+    --azul-dark: #1d4ed8;
+    --azul-light: #dbeafe;
+    --verde: #22C55E;
+    --verde-dark: #16a34a;
+    --gris-dark: #0f172a;
+    --gris-mid: #1e293b;
+    --gris-text: #64748b;
+    --blanco: #ffffff;
+    --off-white: #f8fafc;
+    --borde: #e2e8f0;
+    --mono: 'Space Mono', monospace;
+    --sora: 'Sora', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sora);
+    background: var(--off-white);
+    color: var(--gris-dark);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--borde);
+    padding: 0 clamp(1rem, 5vw, 4rem);
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--azul);
+    letter-spacing: -0.02em;
+  }
+
+  .nav-logo span { color: var(--gris-dark); }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+    align-items: center;
+  }
+
+  .nav-links a {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--gris-text);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--azul); }
+
+  .nav-cta {
+    background: var(--azul);
+    color: var(--blanco) !important;
+    padding: 0.5rem 1.25rem;
+    border-radius: 8px;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--azul-dark) !important; color: var(--blanco) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 80px clamp(1.5rem, 8vw, 6rem) 60px;
+    gap: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(37,99,235,0.08) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(34,197,94,0.06) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--azul-light);
+    color: var(--azul);
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.04em;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--verde);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.3); }
+  }
+
+  .hero h1 {
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+    color: var(--gris-dark);
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--azul);
+    position: relative;
+  }
+
+  .hero h1 em::after {
+    content: '';
+    position: absolute;
+    bottom: 2px; left: 0; right: 0;
+    height: 4px;
+    background: var(--verde);
+    border-radius: 2px;
+    opacity: 0.6;
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--gris-text);
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+    font-weight: 400;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--azul);
+    color: var(--blanco);
+    padding: 0.9rem 2rem;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: all 0.2s;
+    box-shadow: 0 4px 20px rgba(37,99,235,0.3);
+  }
+
+  .btn-primary:hover {
+    background: var(--azul-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(37,99,235,0.4);
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--gris-dark);
+    padding: 0.9rem 1.5rem;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    border: 2px solid var(--borde);
+    transition: all 0.2s;
+  }
+
+  .btn-ghost:hover { border-color: var(--azul); color: var(--azul); }
+
+  .hero-trust {
+    display: flex;
+    gap: 2rem;
+    margin-top: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .trust-item {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .trust-num {
+    font-family: var(--mono);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--azul);
+    line-height: 1;
+  }
+
+  .trust-label {
+    font-size: 0.8rem;
+    color: var(--gris-text);
+    font-weight: 500;
+    margin-top: 0.2rem;
+  }
+
+  /* Hero Visual */
+  .hero-visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .terminal-card {
+    background: var(--gris-dark);
+    border-radius: 16px;
+    padding: 0;
+    width: 100%;
+    max-width: 480px;
+    box-shadow: 0 25px 60px rgba(15,23,42,0.25), 0 0 0 1px rgba(255,255,255,0.05);
+    overflow: hidden;
+    animation: floatCard 6s ease-in-out infinite;
+  }
+
+  @keyframes floatCard {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+  }
+
+  .terminal-header {
+    background: #1e293b;
+    padding: 0.8rem 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .dot-r { background: #ff5f57; }
+  .dot-y { background: #ffbd2e; }
+  .dot-g { background: #28c940; }
+
+  .terminal-title {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: #64748b;
+    margin-left: auto;
+  }
+
+  .terminal-body {
+    padding: 1.5rem;
+  }
+
+  .t-line {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    line-height: 1.9;
+    color: #94a3b8;
+  }
+
+  .t-line .prompt { color: var(--verde); }
+  .t-line .cmd { color: #e2e8f0; }
+  .t-line .ok { color: var(--verde); font-weight: 700; }
+  .t-line .warn { color: #fbbf24; }
+  .t-line .info { color: #60a5fa; }
+
+  .cursor {
+    display: inline-block;
+    width: 8px; height: 14px;
+    background: var(--verde);
+    animation: blink 1s step-end infinite;
+    vertical-align: middle;
+    margin-left: 2px;
+  }
+
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  /* Floating badges */
+  .badge-float {
+    position: absolute;
+    background: var(--blanco);
+    border-radius: 12px;
+    padding: 0.7rem 1rem;
+    box-shadow: 0 8px 24px rgba(15,23,42,0.12);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    border: 1px solid var(--borde);
+    animation: floatBadge 4s ease-in-out infinite;
+  }
+
+  .badge-float:nth-child(2) { animation-delay: 2s; }
+
+  @keyframes floatBadge {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  .badge-float .icon { font-size: 1.2rem; }
+  .badge-top { top: -20px; right: -20px; color: var(--verde-dark); }
+  .badge-bot { bottom: -20px; left: -20px; color: var(--azul); }
+
+  /* ── SECCIÓN: PROBLEMA / SOLUCIÓN ── */
+  .section {
+    padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 8vw, 6rem);
+  }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--azul);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 60px;
+    height: 2px;
+    background: var(--azul);
+    border-radius: 1px;
+  }
+
+  .section-title {
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    max-width: 700px;
+  }
+
+  /* ── DIFERENCIADORES ── */
+  .diff-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--borde);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-top: 3rem;
+  }
+
+  .diff-cell {
+    background: var(--blanco);
+    padding: 2rem;
+    position: relative;
+  }
+
+  .diff-cell:hover { background: var(--off-white); }
+
+  .diff-cell.bad {
+    background: #fef2f2;
+  }
+
+  .diff-cell.bad .diff-label {
+    color: #dc2626;
+    background: #fee2e2;
+  }
+
+  .diff-cell.good .diff-label {
+    color: var(--verde-dark);
+    background: #dcfce7;
+  }
+
+  .diff-label {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.25rem 0.75rem;
+    border-radius: 100px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    display: inline-block;
+    margin-bottom: 1rem;
+  }
+
+  .diff-cell h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .diff-cell p {
+    font-size: 0.9rem;
+    color: var(--gris-text);
+    line-height: 1.6;
+  }
+
+  /* ── SERVICIOS ── */
+  .services-bg { background: var(--gris-dark); color: var(--blanco); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .service-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    padding: 1.8rem;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--azul), var(--verde));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .service-card:hover {
+    background: rgba(255,255,255,0.08);
+    transform: translateY(-4px);
+    border-color: rgba(37,99,235,0.4);
+  }
+
+  .service-card:hover::before { opacity: 1; }
+
+  .service-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .service-card h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--blanco);
+  }
+
+  .service-card p {
+    font-size: 0.87rem;
+    color: #94a3b8;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+
+  .service-price {
+    font-family: var(--mono);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--verde);
+  }
+
+  .services-bg .section-title { color: var(--blanco); }
+
+  /* ── PROCESO ── */
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0;
+    margin-top: 3.5rem;
+    position: relative;
+  }
+
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 28px;
+    left: 10%;
+    right: 10%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--azul), var(--verde));
+    z-index: 0;
+  }
+
+  .step {
+    text-align: center;
+    padding: 0 1rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .step-num {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: var(--blanco);
+    border: 3px solid var(--azul);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--azul);
+    margin: 0 auto 1.2rem;
+    box-shadow: 0 0 0 6px var(--off-white);
+    transition: all 0.3s;
+  }
+
+  .step:hover .step-num {
+    background: var(--azul);
+    color: var(--blanco);
+    transform: scale(1.1);
+  }
+
+  .step h4 {
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 0.4rem;
+    color: var(--gris-dark);
+  }
+
+  .step p {
+    font-size: 0.82rem;
+    color: var(--gris-text);
+    line-height: 1.5;
+  }
+
+  /* ── ANTES / DESPUÉS ── */
+  .cases-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .case-card {
+    background: var(--blanco);
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--borde);
+    box-shadow: 0 4px 16px rgba(15,23,42,0.06);
+    transition: all 0.3s;
+  }
+
+  .case-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(15,23,42,0.12);
+  }
+
+  .case-visual {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: 120px;
+    font-size: 3rem;
+    position: relative;
+  }
+
+  .case-before {
+    background: #fef2f2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .case-after {
+    background: #f0fdf4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .case-divider {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    width: 36px; height: 36px;
+    background: var(--blanco);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    box-shadow: 0 2px 8px rgba(15,23,42,0.15);
+    z-index: 2;
+  }
+
+  .case-label {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+
+  .case-label.bad-label { color: #dc2626; }
+  .case-label.good-label { color: var(--verde-dark); }
+
+  .case-body { padding: 1.2rem 1.5rem; }
+
+  .case-body h4 {
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .case-metric {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.8rem;
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--azul);
+  }
+
+  .case-time {
+    font-size: 0.78rem;
+    color: var(--gris-text);
+    font-weight: 400;
+    font-family: var(--sora);
+  }
+
+  /* ── TESTIMONIOS ── */
+  .testimonials-bg { background: var(--azul-light); }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .testimonial {
+    background: var(--blanco);
+    border-radius: 14px;
+    padding: 1.8rem;
+    border: 1px solid rgba(37,99,235,0.1);
+    box-shadow: 0 4px 16px rgba(37,99,235,0.06);
+    position: relative;
+  }
+
+  .testimonial::before {
+    content: '"';
+    position: absolute;
+    top: 1rem; right: 1.5rem;
+    font-size: 4rem;
+    color: var(--azul-light);
+    font-family: Georgia, serif;
+    line-height: 1;
+  }
+
+  .stars {
+    color: #f59e0b;
+    font-size: 0.9rem;
+    margin-bottom: 0.8rem;
+    letter-spacing: 0.1em;
+  }
+
+  .testimonial blockquote {
+    font-size: 0.95rem;
+    color: var(--gris-dark);
+    line-height: 1.6;
+    margin-bottom: 1.2rem;
+    font-style: italic;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .author-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--azul), var(--verde));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: var(--blanco);
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+
+  .author-name {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--gris-dark);
+  }
+
+  .author-role {
+    font-size: 0.78rem;
+    color: var(--gris-text);
+  }
+
+  /* ── PRECIOS ── */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .price-card {
+    background: var(--blanco);
+    border-radius: 14px;
+    padding: 1.8rem;
+    border: 2px solid var(--borde);
+    transition: all 0.3s;
+  }
+
+  .price-card.featured {
+    border-color: var(--azul);
+    position: relative;
+    box-shadow: 0 8px 32px rgba(37,99,235,0.15);
+  }
+
+  .price-badge {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--azul);
+    color: var(--blanco);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.3rem 1rem;
+    border-radius: 100px;
+    white-space: nowrap;
+    letter-spacing: 0.05em;
+  }
+
+  .price-card:hover {
+    border-color: var(--azul);
+    transform: translateY(-4px);
+  }
+
+  .price-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+
+  .price-card h3 {
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .price-card ul {
+    list-style: none;
+    margin: 1rem 0;
+  }
+
+  .price-card ul li {
+    font-size: 0.85rem;
+    color: var(--gris-text);
+    padding: 0.3rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .price-card ul li::before {
+    content: '✓';
+    color: var(--verde);
+    font-weight: 700;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+
+  .price-range {
+    font-family: var(--mono);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--azul);
+    margin-top: 1rem;
+  }
+
+  .price-note {
+    font-size: 0.75rem;
+    color: var(--gris-text);
+    margin-top: 0.3rem;
+  }
+
+  /* ── GARANTIA ── */
+  .guarantee-strip {
+    background: linear-gradient(135deg, var(--gris-dark) 0%, #1e3a6e 100%);
+    padding: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 8vw, 6rem);
+    text-align: center;
+    color: var(--blanco);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .guarantee-strip::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .guarantee-strip h2 {
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+
+  .guarantee-strip p {
+    font-size: 1rem;
+    color: #94a3b8;
+    max-width: 600px;
+    margin: 0 auto 2.5rem;
+  }
+
+  .guarantee-grid {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+  }
+
+  .guarantee-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .guarantee-item span:first-child { font-size: 2.5rem; }
+
+  .guarantee-item strong {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    color: var(--blanco);
+    letter-spacing: 0.05em;
+  }
+
+  .guarantee-item small {
+    font-size: 0.78rem;
+    color: #64748b;
+  }
+
+  /* ── CTA FINAL ── */
+  .cta-section {
+    padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 8vw, 6rem);
+    text-align: center;
+  }
+
+  .cta-box {
+    background: var(--blanco);
+    border-radius: 20px;
+    padding: clamp(3rem, 6vw, 5rem);
+    border: 1px solid var(--borde);
+    box-shadow: 0 8px 40px rgba(15,23,42,0.06);
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-box::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--azul), var(--verde));
+  }
+
+  .cta-box h2 {
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 1rem;
+  }
+
+  .cta-box p {
+    font-size: 1rem;
+    color: var(--gris-text);
+    max-width: 500px;
+    margin: 0 auto 2.5rem;
+  }
+
+  .cta-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: #25D366;
+    color: var(--blanco);
+    padding: 1rem 2rem;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: all 0.2s;
+    box-shadow: 0 4px 16px rgba(37,211,102,0.3);
+  }
+
+  .btn-whatsapp:hover {
+    background: #1ebe5a;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(37,211,102,0.4);
+  }
+
+  .contact-options {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .contact-option {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--gris-text);
+    text-decoration: none;
+    transition: color 0.2s;
+    font-weight: 500;
+  }
+
+  .contact-option:hover { color: var(--azul); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--gris-dark);
+    color: #94a3b8;
+    padding: 2.5rem clamp(1.5rem, 8vw, 6rem);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: gap;
+    gap: 1rem;
+  }
+
+  .footer-logo {
+    font-family: var(--mono);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--azul);
+  }
+
+  footer p {
+    font-size: 0.82rem;
+    line-height: 1.6;
+  }
+
+  /* ── WHATSAPP FLOAT ── */
+  .wa-float {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 60px;
+    height: 60px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    text-decoration: none;
+    box-shadow: 0 6px 24px rgba(37,211,102,0.5);
+    z-index: 200;
+    transition: all 0.3s;
+    animation: waPulse 3s ease infinite;
+  }
+
+  .wa-float:hover {
+    transform: scale(1.1);
+    box-shadow: 0 10px 32px rgba(37,211,102,0.6);
+  }
+
+  @keyframes waPulse {
+    0%, 100% { box-shadow: 0 6px 24px rgba(37,211,102,0.5); }
+    50% { box-shadow: 0 6px 32px rgba(37,211,102,0.8), 0 0 0 10px rgba(37,211,102,0.1); }
+  }
+
+  .wa-float::after {
+    content: 'Consultá gratis';
+    position: absolute;
+    right: 70px;
+    background: var(--gris-dark);
+    color: var(--blanco);
+    font-family: var(--sora);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.4rem 0.8rem;
+    border-radius: 8px;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateX(8px);
+    transition: all 0.25s;
+    pointer-events: none;
+  }
+
+  .wa-float:hover::after {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero {
+      grid-template-columns: 1fr;
+      padding-top: 100px;
+      text-align: center;
+    }
+
+    .hero::before, .hero::after { display: none; }
+
+    .hero-sub { margin: 0 auto 2.5rem; }
+
+    .hero-actions { justify-content: center; }
+
+    .hero-trust { justify-content: center; }
+
+    .hero-visual {
+      display: none;
+    }
+
+    .process-steps::before { display: none; }
+
+    .diff-grid { grid-template-columns: 1fr; }
+
+    nav .nav-links {
+      display: none;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .guarantee-grid { gap: 1.5rem; }
+    .cta-actions { flex-direction: column; align-items: center; }
+  }
+
+  /* ── FADE IN ANIMATION ── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">TECNO<span>GB</span></div>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#proceso">Cómo trabajamos</a></li>
+    <li><a href="#casos">Casos reales</a></li>
+    <li><a href="#precios">Precios</a></li>
+    <li><a href="#contacto" class="nav-cta">Consultá gratis →</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">DISPONIBLE HOY · GRAND BOURG, GBA</div>
+    <h1>Tu PC funcionando.<br>Sin vueltas, <em>sin sorpresas</em>.</h1>
+    <p class="hero-sub">Soporte técnico profesional con presupuesto claro antes de empezar. Garantía por escrito en cada trabajo. Domicilio, taller y remoto.</p>
+    <div class="hero-actions">
+      <a href="https://wa.me/5491138317690?text=Hola!%20Necesito%20soporte%20técnico%20para%20mi%20PC." class="btn-primary" target="_blank" rel="noopener">
+        💬 Consultá por WhatsApp
+      </a>
+      <a href="#servicios" class="btn-ghost">Ver servicios →</a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-item">
+        <span class="trust-num">30</span>
+        <span class="trust-label">días de garantía</span>
+      </div>
+      <div class="trust-item">
+        <span class="trust-num">&lt;2h</span>
+        <span class="trust-label">resolución promedio</span>
+      </div>
+      <div class="trust-item">
+        <span class="trust-num">5★</span>
+        <span class="trust-label">en Google</span>
+      </div>
+      <div class="trust-item">
+        <span class="trust-num">$0</span>
+        <span class="trust-label">si no se resuelve*</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="badge-float badge-top">
+      <span class="icon">✅</span>
+      <span>Sistema operativo OK</span>
+    </div>
+    <div class="terminal-card">
+      <div class="terminal-header">
+        <div class="dot dot-r"></div>
+        <div class="dot dot-y"></div>
+        <div class="dot dot-g"></div>
+        <span class="terminal-title">diagnóstico.exe</span>
+      </div>
+      <div class="terminal-body">
+        <div class="t-line"><span class="prompt">$</span> <span class="cmd">scan --full-system</span></div>
+        <div class="t-line"><span class="info">→ Escaneando 247 procesos...</span></div>
+        <div class="t-line"><span class="warn">⚠ 3 amenazas detectadas</span></div>
+        <div class="t-line"><span class="warn">⚠ Disco al 94% capacidad</span></div>
+        <div class="t-line"><span class="warn">⚠ Temperatura CPU: 91°C</span></div>
+        <div class="t-line">&nbsp;</div>
+        <div class="t-line"><span class="prompt">$</span> <span class="cmd">fix --all --safe</span></div>
+        <div class="t-line"><span class="ok">✓ Malware eliminado</span></div>
+        <div class="t-line"><span class="ok">✓ Disco optimizado</span></div>
+        <div class="t-line"><span class="ok">✓ Pasta térmica aplicada</span></div>
+        <div class="t-line"><span class="ok">✓ Temperatura: 48°C</span></div>
+        <div class="t-line">&nbsp;</div>
+        <div class="t-line"><span class="ok">✓ Sistema saludable</span> <span class="cursor"></span></div>
+      </div>
+    </div>
+    <div class="badge-float badge-bot">
+      <span class="icon">🛡️</span>
+      <span>Garantía 30 días incluida</span>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIADORES -->
+<section class="section" id="diferenciadores">
+  <div class="fade-in">
+    <div class="section-label">El problema del sector</div>
+    <h2 class="section-title">Por qué el soporte técnico tradicional te falla</h2>
+  </div>
+  <div class="diff-grid fade-in" style="transition-delay:0.15s">
+    <div class="diff-cell bad">
+      <span class="diff-label bad">Técnico promedio</span>
+      <h3>❌ "Depende del equipo"</h3>
+      <p>No te dicen el precio hasta que ya entregaron. El cliente siente que lo cobran de más y no hay forma de comparar.</p>
+    </div>
+    <div class="diff-cell good">
+      <span class="diff-label good">TecnoGb</span>
+      <h3>✅ Catálogo con precios fijos</h3>
+      <p>Sabés cuánto pagás antes de que toquemos tu equipo. Presupuesto por escrito, siempre.</p>
+    </div>
+    <div class="diff-cell bad">
+      <span class="diff-label bad">Técnico promedio</span>
+      <h3>❌ Sin garantía de ningún tipo</h3>
+      <p>Si el mismo problema vuelve en 15 días, tenés que pagar de nuevo. Sin respaldo, sin historial.</p>
+    </div>
+    <div class="diff-cell good">
+      <span class="diff-label good">TecnoGb</span>
+      <h3>✅ 30 días de garantía escrita</h3>
+      <p>El mismo problema dentro del período de garantía no tiene cargo. Punto. Sin letra chica.</p>
+    </div>
+    <div class="diff-cell bad">
+      <span class="diff-label bad">Técnico promedio</span>
+      <h3>❌ Entrega sin documentación</h3>
+      <p>No sabés qué hicieron exactamente. Si hay un problema después, es imposible rastrear la causa.</p>
+    </div>
+    <div class="diff-cell good">
+      <span class="diff-label good">TecnoGb</span>
+      <h3>✅ Informe técnico siempre</h3>
+      <p>Recibís un reporte de qué se hizo, por qué y en qué estado quedó el equipo. Trazabilidad total.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section class="section services-bg" id="servicios">
+  <div class="fade-in">
+    <div class="section-label" style="color:#60a5fa">Qué hacemos</div>
+    <h2 class="section-title">Servicios profesionales de soporte IT</h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card fade-in">
+      <span class="service-icon">💿</span>
+      <h3>Formateo e instalación Windows</h3>
+      <p>Backup de tus datos, formateo limpio, Windows 10/11 original, drivers y actualizaciones. Tu PC como nueva.</p>
+      <div class="service-price">$18.000 – $25.000 ARS</div>
+    </div>
+    <div class="service-card fade-in" style="transition-delay:0.1s">
+      <span class="service-icon">🦠</span>
+      <h3>Eliminación de virus y malware</h3>
+      <p>Escaneo completo, eliminación de amenazas, protección instalada. Sin rastros, sin puertas traseras.</p>
+      <div class="service-price">$10.000 – $15.000 ARS</div>
+    </div>
+    <div class="service-card fade-in" style="transition-delay:0.2s">
+      <span class="service-icon">⚡</span>
+      <h3>PC lenta — optimización completa</h3>
+      <p>Limpieza de inicio, liberación de RAM y disco, ajuste de configuración. De 10 min a 25 segundos de arranque.</p>
+      <div class="service-price">$8.000 – $12.000 ARS</div>
+    </div>
+    <div class="service-card fade-in" style="transition-delay:0.3s">
+      <span class="service-icon">🔧</span>
+      <h3>Hardware — limpieza y reparación</h3>
+      <p>Cambio de pasta térmica, limpieza interna, instalación de RAM/SSD, pantallas, teclados. Con repuesto aparte.</p>
+      <div class="service-price">$5.000 – $20.000 ARS</div>
+    </div>
+    <div class="service-card fade-in" style="transition-delay:0.4s">
+      <span class="service-icon">🌐</span>
+      <h3>Redes y WiFi</h3>
+      <p>Configuración de router, extensores, diagnóstico de red lenta, VPN. Tu conexión funcionando al máximo.</p>
+      <div class="service-price">$8.000 – $15.000 ARS</div>
+    </div>
+    <div class="service-card fade-in" style="transition-delay:0.5s">
+      <span class="service-icon">🖥️</span>
+      <h3>Soporte remoto</h3>
+      <p>Resolvemos problemas de software sin que te muevas de tu casa. Si no se resuelve, no se cobra.</p>
+      <div class="service-price">$8.000 – $12.000 / hora</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section class="section" id="proceso">
+  <div class="fade-in">
+    <div class="section-label">Cómo trabajamos</div>
+    <h2 class="section-title">Tu equipo en manos profesionales, paso a paso</h2>
+  </div>
+  <div class="process-steps fade-in" style="transition-delay:0.15s">
+    <div class="step">
+      <div class="step-num">01</div>
+      <h4>Consulta gratis</h4>
+      <p>Describís el problema por WhatsApp. Sin compromiso, sin cargo.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <h4>Diagnóstico</h4>
+      <p>Revisamos el equipo y encontramos la causa real del problema.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <h4>Presupuesto previo</h4>
+      <p>Precio fijo antes de empezar. Aprobás vos. Sin sorpresas.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <h4>Reparación documentada</h4>
+      <p>Trabajamos con fotos y registro de cada paso realizado.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">05</div>
+      <h4>Entrega + informe</h4>
+      <p>Equipo funcionando, informe técnico y garantía por escrito.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CASOS REALES -->
+<section class="section" style="background: var(--off-white)" id="casos">
+  <div class="fade-in">
+    <div class="section-label">Casos reales</div>
+    <h2 class="section-title">Resultados concretos, no promesas</h2>
+  </div>
+  <div class="cases-grid">
+    <div class="case-card fade-in">
+      <div class="case-visual">
+        <div class="case-before">
+          <span>🐌</span>
+          <span class="case-label bad-label">ANTES</span>
+        </div>
+        <div class="case-divider">→</div>
+        <div class="case-after">
+          <span>🚀</span>
+          <span class="case-label good-label">DESPUÉS</span>
+        </div>
+      </div>
+      <div class="case-body">
+        <h4>Notebook que tardaba 12 min en iniciar</h4>
+        <p style="font-size:0.85rem;color:var(--gris-text);margin-top:0.4rem">Disco HDD al 98%, 47 programas en el inicio, temperatura crítica. Se instaló SSD + limpieza térmica.</p>
+        <div class="case-metric">
+          ⚡ Tiempo de inicio: 12 min → 28 seg
+          <span class="case-time">· 2 horas de trabajo</span>
+        </div>
+      </div>
+    </div>
+    <div class="case-card fade-in" style="transition-delay:0.1s">
+      <div class="case-visual">
+        <div class="case-before">
+          <span>💀</span>
+          <span class="case-label bad-label">ANTES</span>
+        </div>
+        <div class="case-divider">→</div>
+        <div class="case-after">
+          <span>🛡️</span>
+          <span class="case-label good-label">DESPUÉS</span>
+        </div>
+      </div>
+      <div class="case-body">
+        <h4>PC con 23 amenazas activas y publicidades</h4>
+        <p style="font-size:0.85rem;color:var(--gris-text);margin-top:0.4rem">Adware, troyano bancario y 3 extensiones maliciosas. Limpieza completa + antivirus configurado.</p>
+        <div class="case-metric">
+          ✅ 23 amenazas eliminadas, datos intactos
+          <span class="case-time">· 1.5 horas de trabajo</span>
+        </div>
+      </div>
+    </div>
+    <div class="case-card fade-in" style="transition-delay:0.2s">
+      <div class="case-visual">
+        <div class="case-before">
+          <span>🔥</span>
+          <span class="case-label bad-label">ANTES</span>
+        </div>
+        <div class="case-divider">→</div>
+        <div class="case-after">
+          <span>❄️</span>
+          <span class="case-label good-label">DESPUÉS</span>
+        </div>
+      </div>
+      <div class="case-body">
+        <h4>PC de escritorio con apagados aleatorios</h4>
+        <p style="font-size:0.85rem;color:var(--gris-text);margin-top:0.4rem">CPU a 97°C por pasta térmica seca y ventiladores tapados. Limpieza completa + pasta Noctua NT-H1.</p>
+        <div class="case-metric">
+          🌡️ Temperatura: 97°C → 51°C en carga
+          <span class="case-time">· 1 hora de trabajo</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section class="section testimonials-bg" id="testimonios">
+  <div class="fade-in">
+    <div class="section-label">Lo que dicen los clientes</div>
+    <h2 class="section-title">Confianza que se construye trabajo a trabajo</h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial fade-in">
+      <div class="stars">★★★★★</div>
+      <blockquote>Llevé la notebook de mi nena que no encendía. En menos de 2 horas me llamaron con el diagnóstico y el precio exacto. Quedó perfecta y a precio justo. Se los recomiendo sin dudar.</blockquote>
+      <div class="testimonial-author">
+        <div class="author-avatar">MR</div>
+        <div>
+          <div class="author-name">María R.</div>
+          <div class="author-role">Docente · Grand Bourg</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial fade-in" style="transition-delay:0.1s">
+      <div class="stars">★★★★★</div>
+      <blockquote>Lo que más me gustó fue el presupuesto previo. Cero letra chica. Me dijeron exactamente qué iban a hacer y cuánto iba a salir. Lo que cotizaron fue lo que pagué.</blockquote>
+      <div class="testimonial-author">
+        <div class="author-avatar">JL</div>
+        <div>
+          <div class="author-name">Javier L.</div>
+          <div class="author-role">Contador · Muñiz</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial fade-in" style="transition-delay:0.2s">
+      <div class="stars">★★★★★</div>
+      <blockquote>Soporte remoto impecable. Me solucionaron un problema con Outlook que dos técnicos anteriores no pudieron resolver. Y encima te mandan el informe de qué hicieron.</blockquote>
+      <div class="testimonial-author">
+        <div class="author-avatar">SG</div>
+        <div>
+          <div class="author-name">Sofía G.</div>
+          <div class="author-role">Diseñadora · Del Viso</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRECIOS -->
+<section class="section" id="precios">
+  <div class="fade-in">
+    <div class="section-label">Precios transparentes</div>
+    <h2 class="section-title">Sabés cuánto pagás antes de empezar</h2>
+  </div>
+  <div class="pricing-grid fade-in" style="transition-delay:0.15s">
+    <div class="price-card">
+      <div class="price-icon">💿</div>
+      <h3>Software</h3>
+      <ul>
+        <li>Formateo + Windows original</li>
+        <li>Limpieza de virus y malware</li>
+        <li>Optimización PC lenta</li>
+        <li>Instalación de programas</li>
+      </ul>
+      <div class="price-range">$8.000 – $25.000</div>
+      <div class="price-note">según servicio · ARS</div>
+    </div>
+    <div class="price-card featured">
+      <div class="price-badge">⚡ MÁS SOLICITADO</div>
+      <div class="price-icon">🔧</div>
+      <h3>Hardware</h3>
+      <ul>
+        <li>Limpieza interna + pasta térmica</li>
+        <li>Instalación RAM / SSD / HDD</li>
+        <li>Cambio pantalla notebook</li>
+        <li>Diagnóstico completo</li>
+      </ul>
+      <div class="price-range">$5.000 – $20.000</div>
+      <div class="price-note">mano de obra · repuesto aparte · ARS</div>
+    </div>
+    <div class="price-card">
+      <div class="price-icon">🌐</div>
+      <h3>Redes</h3>
+      <ul>
+        <li>Configuración router WiFi</li>
+        <li>Extensión de red / AP</li>
+        <li>Red pequeña PyME (hasta 5 eq.)</li>
+        <li>VPN básica WireGuard</li>
+      </ul>
+      <div class="price-range">$8.000 – $60.000</div>
+      <div class="price-note">según complejidad · ARS</div>
+    </div>
+    <div class="price-card">
+      <div class="price-icon">🖥️</div>
+      <h3>Remoto</h3>
+      <ul>
+        <li>Soporte por AnyDesk / TeamViewer</li>
+        <li>Sin moverse de tu casa</li>
+        <li>Facturado por hora o fracción</li>
+        <li>Si no se resuelve, no se cobra</li>
+      </ul>
+      <div class="price-range">$8.000 – $12.000</div>
+      <div class="price-note">por hora · ARS</div>
+    </div>
+  </div>
+  <p style="text-align:center;margin-top:2rem;font-size:0.85rem;color:var(--gris-text)">
+    💡 Recargo del 30% por urgencia (mismo día) · +50% fines de semana y feriados · Precios sujetos a revisión mensual (contexto inflacionario)
+  </p>
+</section>
+
+<!-- GARANTÍA -->
+<div class="guarantee-strip fade-in">
+  <h2>Trabajamos con garantía real por escrito</h2>
+  <p>No es un slogan. Cada trabajo tiene un documento que especifica qué se realizó, hasta cuándo aplica la garantía y qué cubre.</p>
+  <div class="guarantee-grid">
+    <div class="guarantee-item">
+      <span>🛡️</span>
+      <strong>30 DÍAS</strong>
+      <small>Garantía en software</small>
+    </div>
+    <div class="guarantee-item">
+      <span>⚙️</span>
+      <strong>90 DÍAS</strong>
+      <small>Garantía en hardware</small>
+    </div>
+    <div class="guarantee-item">
+      <span>📄</span>
+      <strong>SIEMPRE</strong>
+      <small>Informe técnico incluido</small>
+    </div>
+    <div class="guarantee-item">
+      <span>💰</span>
+      <strong>$0</strong>
+      <small>Si soporte remoto no resuelve</small>
+    </div>
+  </div>
+  <a href="https://wa.me/5491138317690?text=Hola!%20Quiero%20saber%20más%20sobre%20la%20garantía." class="btn-primary" target="_blank" rel="noopener">Consultá sobre la garantía →</a>
+</div>
+
+<!-- CTA FINAL -->
+<section class="cta-section" id="contacto">
+  <div class="cta-box fade-in">
+    <h2>¿Tu PC tiene un problema?<br>Consultá ahora, sin cargo.</h2>
+    <p>Respondemos en menos de 2 horas. Si el problema se puede diagnosticar por chat, te lo decimos gratis.</p>
+    <div class="cta-actions">
+      <a href="https://wa.me/541138317690?text=Hola!%20Necesito%20soporte%20técnico." class="btn-whatsapp" target="_blank" rel="noopener">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Escribir por WhatsApp
+      </a>
+      <a href="https://wa.me/5491138317690" class="btn-ghost" target="_blank" rel="noopener">📞 Llamar ahora</a>
+    </div>
+    <div class="contact-options">
+      <span class="contact-option">📍 Grand Bourg, GBA Norte</span>
+      <span class="contact-option">🏠 A domicilio, taller y remoto</span>
+      <span class="contact-option">🕐 Lun–Sáb 9:00–19:00</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">TECNOGB</div>
+    <p style="margin-top:0.5rem">Soporte técnico IT profesional · Grand Bourg, Buenos Aires</p>
+  </div>
+  <p style="font-size:0.8rem;text-align:right">
+    Presupuesto previo siempre · Garantía por escrito<br>
+    © 2025 TecnoGb — Todos los derechos reservados
+  </p>
+</footer>
+
+<!-- WHATSAPP FLOTANTE -->
+<a href="https://wa.me/5491138317690?text=Hola!%20Necesito%20soporte%20técnico." class="wa-float" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">💬</a>
+
+<script>
+  // Fade-in on scroll (puro CSS Intersection Observer, sin libs)
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Typing effect en terminal (sin libs)
+  const lines = document.querySelectorAll('.t-line');
+  lines.forEach((line, i) => {
+    line.style.opacity = '0';
+    line.style.transition = `opacity 0.3s ease`;
+    setTimeout(() => {
+      line.style.opacity = '1';
+    }, i * 350);
+  });
+</script>
+
+</body>
+</html>
